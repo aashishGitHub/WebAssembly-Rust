@@ -1,0 +1,11 @@
+# Rust build output and generated wasm-bindgen packages
+**/target/
+**/pkg/
+
+# Node/Vite output
+**/node_modules/
+**/dist/
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db

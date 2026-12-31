@@ -1,0 +1,275 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e9f0f4;
+  background: #101820;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% 0, rgb(27 101 112 / 28%), transparent 34rem),
+    #101820;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+.file-picker {
+  border: 1px solid #4b646f;
+  border-radius: 0.6rem;
+  color: #eaf3f6;
+  background: #1d2b34;
+  padding: 0.7rem 1rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+.file-picker:hover {
+  border-color: #62d8c5;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.primary {
+  border-color: #24b99d;
+  background: #087c72;
+}
+
+.page-shell {
+  width: min(1160px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 2rem;
+}
+
+.hero {
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  color: #67d9c6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin-bottom: 0.55rem;
+  font-size: 1.15rem;
+}
+
+.hero > p:last-child,
+.muted,
+.note,
+footer {
+  color: #a6b7c0;
+  line-height: 1.55;
+}
+
+.panel {
+  border: 1px solid #2b3c46;
+  border-radius: 0.9rem;
+  background: rgb(23 35 44 / 92%);
+  padding: 1.15rem;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 12%);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.controls h2,
+.controls p {
+  margin-bottom: 0.25rem;
+}
+
+.file-picker {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+}
+
+.file-picker input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.file-picker:focus-within,
+button:focus-visible {
+  outline: 3px solid #f2cb61;
+  outline-offset: 2px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.status {
+  grid-column: 1 / -1;
+  min-height: 1.3rem;
+  margin: 0;
+  color: #b9d1d6;
+}
+
+.image-grid,
+.lower-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.image-panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.image-panel figcaption {
+  margin-bottom: 0.75rem;
+  color: #c7d5db;
+  font-weight: 650;
+}
+
+.image-panel canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+  background: #0b1116;
+}
+
+.measurement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.metric-card {
+  border: 1px solid #30434d;
+  border-radius: 0.65rem;
+  padding: 0.8rem;
+}
+
+.metric-card h3 {
+  font-size: 0.9rem;
+}
+
+.metric-card dl,
+.metric-card dl div {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.metric-card dl div {
+  grid-template-columns: 1fr auto;
+}
+
+.metric-card dt {
+  color: #a6b7c0;
+}
+
+.metric-card dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+}
+
+.histogram {
+  display: flex;
+  height: 150px;
+  align-items: flex-end;
+  border-bottom: 1px solid #526873;
+  gap: 1px;
+}
+
+.histogram span {
+  flex: 1;
+  min-width: 1px;
+  background: linear-gradient(0deg, #138b83, #68d9c4);
+}
+
+.histogram p {
+  align-self: center;
+  padding: 1rem;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .image-grid,
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+}
+
+.lesson-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: end;
+}
+
+.lesson-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
